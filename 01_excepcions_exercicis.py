@@ -74,3 +74,21 @@ def mostrar_fitxer(ruta):
 # Amb [] ha de retornar ([], 0). Amb ['nan', 'inf'] ha de retornar ([], 2).
 textos = ["-40", "21.5", "85", "86", "avaria", "nan"]
 # TODO: captura ValueError per cada lectura i continua amb les següents.
+def main():
+    mostrar_tensions(["3.3", "avaria", "0"])
+
+    entrades = ["0", "100", "45.5", "-1", "101", "nan", "inf", "error"]
+    for text in entrades:
+        try:
+            humitat = validar_humitat(text)
+        except ValueError as error:
+            print(f"Rebutjada {text!r}: {error}")
+        else:
+            print(humitat)
+
+    with TemporaryDirectory() as carpeta:
+        ruta = Path(carpeta) / "absent.txt"
+        mostrar_fitxer(ruta)
+        with open(ruta, "w", encoding="utf-8") as fitxer:
+            fitxer.write("T1=21.5")
+        mostrar_fitxer(ruta)
